@@ -3,8 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 
+const PER_PAGE = 5;
 const posts = await getCollection('posts');
 const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+const totalPages = Math.max(1, Math.ceil(sortedPosts.length / PER_PAGE));
+const page = 1;
+const pagePosts = sortedPosts.slice(0, PER_PAGE);
+const pagePath = (num: number) => (num === 1 ? '/' : `/page/${num}`);
 ---
 
 <BaseLayout title="首頁 / Social">
@@ -17,7 +22,7 @@ const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new D
     <button class="tab">追蹤中</button>
   </div>
 
-  {sortedPosts.map((post) => (
+  {pagePosts.map((post) => (
     <PostCard
       id={post.id}
       author={post.data.author}
@@ -29,4 +34,26 @@ const sortedPosts = posts.sort((a, b) => new Date(b.data.date).getTime() - new D
       hasContent={!!post.body?.trim()}
     />
   ))}
+
+  {totalPages > 1 && (
+    <div class="pagination">
+      {page > 1 && (
+        <a href={pagePath(page - 1)} class="pagination-link">上一頁</a>
+      )}
+      {Array.from({ length: totalPages }, (_, index) => {
+        const pageNumber = index + 1;
+        return (
+          <a
+            href={pagePath(pageNumber)}
+            class:list={['pagination-link', { active: pageNumber === page }]}
+          >
+            {pageNumber}
+          </a>
+        );
+      })}
+      {page < totalPages && (
+        <a href={pagePath(page + 1)} class="pagination-link">下一頁</a>
+      )}
+    </div>
+  )}
 </BaseLayout>
