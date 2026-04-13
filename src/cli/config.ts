@@ -1,6 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import yaml from 'yaml';
+import * as fs from 'fs';
+import * as path from 'path';
+import * as yaml from 'yaml';
 
 export interface AppConfig {
   site: {
@@ -38,12 +38,12 @@ export class ConfigLoader {
    * 3. 默認配置文件
    */
   async load(): Promise<AppConfig> {
-    const config = this.loadConfigFile('default');
+    const config = this.loadConfigFile('default') as AppConfig;
 
     // 如果環境不是 default，加載環境特定配置並合併
     if (this.environment !== 'default' && this.environment !== 'development') {
       const envConfig = this.loadConfigFile(this.environment);
-      return this.mergeConfigs(config, envConfig);
+      return this.mergeConfigs(config, envConfig) as AppConfig;
     }
 
     return config;
@@ -52,7 +52,7 @@ export class ConfigLoader {
   /**
    * 從文件加載單個配置
    */
-  private loadConfigFile(env: string): AppConfig {
+  private loadConfigFile(env: string): Partial<AppConfig> {
     const configPath = path.join(this.baseDir, 'config', `${env}.yml`);
 
     if (!fs.existsSync(configPath)) {
@@ -69,7 +69,7 @@ export class ConfigLoader {
   /**
    * 深度合併配置對象
    */
-  private mergeConfigs(base: any, override: any): any {
+  private mergeConfigs(base: any, override: Partial<AppConfig>): any {
     const result = { ...base };
 
     for (const key in override) {
