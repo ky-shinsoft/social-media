@@ -1,0 +1,31 @@
+# Default Site Configuration
+# 這個文件定義了所有默認設置
+# 可以被 dev.yml、production.yml 等環境特定配置覆蓋
+
+site:
+  name: Social Media
+  description: A simple social media feed built with Astro
+  author: Default Author
+  url: https://example.com
+
+pagination:
+  postsPerPage: 5
+  tagsPerPage: 10
+
+sidebar:
+  tagCount: 5
+
+random:
+  pageSize: 20
+
+# 內容設置
+content:
+  postsDir: content/posts
+  usersDir: content/users
+  draftSuffix: .draft.md
+
+# 構建設置
+build:
+  outDir: dist
+  publicDir: public
+

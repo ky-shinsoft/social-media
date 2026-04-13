@@ -1,0 +1,10 @@
+# Development Environment Configuration
+# 擴展/覆蓋默認設置用於開發環境
+
+site:
+  url: http://localhost:4321
+
+# 開發環境可以有更詳細的日誌
+logging:
+  level: debug
+  verbose: true

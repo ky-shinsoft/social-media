@@ -1,0 +1,15 @@
+# Production Environment Configuration
+# 擴展/覆蓋默認設置用於生產環境
+
+site:
+  url: https://socialmedia.example.com
+
+# 生產環境日誌級別較低
+logging:
+  level: warn
+  verbose: false
+
+# 生產構建設置
+build:
+  optimize: true
+  minify: true

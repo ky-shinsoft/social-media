@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  loader: glob({ pattern: '**/*.md', base: './content/posts' }),
   schema: z.object({
     author: z.string(),
     handle: z.string(),
@@ -18,7 +18,7 @@ const posts = defineCollection({
 });
 
 const users = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/users' }),
+  loader: glob({ pattern: '**/*.md', base: './content/users' }),
   schema: z.object({
     name: z.string(),
     handle: z.string(),
@@ -32,3 +32,4 @@ const users = defineCollection({
 });
 
 export const collections = { posts, users };
+
